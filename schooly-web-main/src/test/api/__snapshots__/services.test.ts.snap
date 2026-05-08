@@ -1,0 +1,39 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`contract snapshots > dashboard KPI response contract 1`] = `
+{
+  "collectionTrend": "+12%",
+  "monthlyCollection": 45000,
+  "monthlyExpense": 12500,
+  "newAdmissions": 28,
+  "projectedExpense": 11800,
+  "staffPresent": 42,
+  "staffTotal": 45,
+  "studentPresent": 1240,
+  "studentTotal": 1300,
+}
+`;
+
+exports[`contract snapshots > student list item contract 1`] = `
+{
+  "admissionDate": "2023-07-15",
+  "admissionNo": "AC-2023-458",
+  "admissionNumber": "AC-2023-458",
+  "classGroupId": "2",
+  "classGroupName": "Grade 8-B",
+  "dateOfBirth": "2010-05-14",
+  "documents": [],
+  "enrollmentStatus": "ACTIVE",
+  "firstName": "Elena",
+  "fullName": "Elena Rodriguez",
+  "gender": "FEMALE",
+  "guardianEmail": "marco@example.com",
+  "guardianName": "Marco Rodriguez",
+  "guardianPhone": "+1-442-998-0000",
+  "id": "1",
+  "lastName": "Rodriguez",
+  "photoUrl": "https://i.pravatar.cc/150?img=47",
+  "rollNumber": "R001",
+  "schoolId": "1",
+}
+`;
