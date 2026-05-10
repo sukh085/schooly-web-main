@@ -107,6 +107,22 @@ const sidebarSections: SidebarSection[] = [
         ],
     },
     {
+    id: 'disciplinary',
+    label: '⚖️ Disciplinary',
+    items: [
+        {
+            name: "Assessment",
+            icon: "assessment",
+            path: "/dashboard/discipline-assessment",
+        },
+        {
+            name: "Report",
+            icon: "description",
+            path: "/dashboard/discipline-report",
+        },
+    ],
+    },
+    {
         id:'homework',
         label:'Homework',
         items:[

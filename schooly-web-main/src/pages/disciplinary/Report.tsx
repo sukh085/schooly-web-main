@@ -1,420 +1,364 @@
+import { useState } from "react";
+import { Icon } from "../../components/ui/Icon";
+
+interface Student {
+  id: string;
+  name: string;
+  initials: string;
+  avatar: string;
+  scores: number[];
+  rating: "Exemplary" | "Satisfactory" | "Needs Focus";
+  ratingColor: string;
+  remarks: string;
+}
+
+const initialStudents: Student[] = [
+  {
+    id: "1",
+    name: "Julian Weaver",
+    initials: "JW",
+    avatar: "https://i.pravatar.cc/150?img=1",
+    scores: [9, 5, 7, 8],
+    rating: "Exemplary",
+    ratingColor: "bg-emerald-50 text-emerald-700",
+    remarks: "Consistently demonstrate exemplary behavior...",
+  },
+  {
+    id: "2",
+    name: "Marcus Avery",
+    initials: "MA",
+    avatar: "https://i.pravatar.cc/150?img=2",
+    scores: [4, 7, 5, 5],
+    rating: "Needs Focus",
+    ratingColor: "bg-red-50 text-red-700",
+    remarks: "Recent decline in disciplinary standards...",
+  },
+  {
+    id: "3",
+    name: "Elena Luna",
+    initials: "EL",
+    avatar: "https://i.pravatar.cc/150?img=3",
+    scores: [10, 5, 10, 8],
+    rating: "Exemplary",
+    ratingColor: "bg-emerald-50 text-emerald-700",
+    remarks: "Model student for the institution...",
+  },
+  {
+    id: "4",
+    name: "Samuel Tarly",
+    initials: "ST",
+    avatar: "https://i.pravatar.cc/150?img=4",
+    scores: [7, 6, 7, 6],
+    rating: "Satisfactory",
+    ratingColor: "bg-slate-100 text-slate-700",
+    remarks: "Meeting basic institutional standards...",
+  },
+];
+
 export default function Report() {
-  const students = [
-    {
-      id: "44920",
-      initials: "JW",
-      name: "Julian Weaver",
-      class: "Grade 10",
-      section: "A",
-      attendance: "98%",
-      scores: [9, 8, 7, 9],
-      rating: "Exemplary",
-      remarks: "Consistently demonstrates excellent discipline.",
-    },
-    {
-      id: "44952",
-      initials: "MA",
-      name: "Marcus Avery",
-      class: "Grade 10",
-      section: "B",
-      attendance: "82%",
-      scores: [4, 7, 8, 5],
-      rating: "Needs Focus",
-      remarks: "Recent decline in punctuality and classroom conduct.",
-    },
-    {
-      id: "44911",
-      initials: "EL",
-      name: "Elena Luna",
-      class: "Grade 10",
-      section: "A",
-      attendance: "96%",
-      scores: [10, 9, 10, 9],
-      rating: "Exemplary",
-      remarks: "Model student with outstanding participation.",
-    },
-    {
-      id: "44890",
-      initials: "ST",
-      name: "Samuel Tarly",
-      class: "Grade 9",
-      section: "C",
-      attendance: "88%",
-      scores: [7, 6, 7, 6],
-      rating: "Satisfactory",
-      remarks: "Meeting institutional expectations steadily.",
-    },
-  ];
+  const [selectedClass, setSelectedClass] = useState("Grade 10");
+  const [selectedSection, setSelectedSection] = useState("Section A [Elite]");
+  const [selectedMonth, setSelectedMonth] = useState("October 2023");
+  const [searchStudent, setSearchStudent] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
 
   return (
-    <div className="min-h-screen bg-[#f5f7fb] p-8">
-
-      {/* TOP HEADER */}
-      <div className="flex items-center justify-between mb-8">
-
-        <div>
-          <p className="uppercase tracking-[4px] text-sm text-indigo-400 font-semibold">
-            Disciplinary / Report
-          </p>
-
-          <h1 className="text-5xl font-bold text-[#15133C] mt-2">
-            Disciplinary Performance Report
-          </h1>
-
-          <p className="text-gray-500 mt-2 text-lg">
-            Monitor student discipline and behavioral analytics.
-          </p>
+    <div className="w-full bg-white/50">
+      {/* Breadcrumb and Header */}
+      <div className="px-8 py-6 border-b border-slate-200/50">
+        <div className="flex items-start justify-between gap-6 mb-4">
+          <div className="flex-1">
+            <div className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
+              <span>Disciplinary</span>
+              <Icon name="chevron_right" className="text-xs" />
+              <span className="text-primary">Report</span>
+            </div>
+            <h1 className="text-4xl font-black text-slate-900 tracking-tight font-headline">
+              Disciplinary Performance Report
+            </h1>
+          </div>
+          <div className="flex items-center gap-3 mt-2">
+            <button className="px-6 py-3 bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 text-sm font-semibold rounded-lg transition-colors flex items-center gap-2">
+              <Icon name="print" className="text-lg" />
+              Print
+            </button>
+            <button className="px-6 py-3 bg-primary hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow-lg transition-colors flex items-center gap-2">
+              <Icon name="download" className="text-lg" />
+              Download PDF
+            </button>
+          </div>
         </div>
-
-        <div className="flex gap-4">
-
-          <button className="bg-white border border-gray-200 px-6 py-3 rounded-2xl shadow-sm hover:shadow-md transition">
-            Print
-          </button>
-
-          <button className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-7 py-3 rounded-2xl shadow-lg hover:scale-105 transition">
-            Download PDF
-          </button>
-
-        </div>
-
       </div>
 
-      {/* FILTER SECTION */}
-      <div className="bg-white rounded-[30px] p-6 shadow-sm mb-8">
-
-        <div className="grid grid-cols-4 gap-5">
-
-          <div>
-            <label className="text-sm font-semibold text-gray-400">
-              CLASS
-            </label>
-
-            <select className="w-full mt-2 border border-gray-200 rounded-2xl p-4 outline-none">
-              <option>Grade 10</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="text-sm font-semibold text-gray-400">
-              SECTION
-            </label>
-
-            <select className="w-full mt-2 border border-gray-200 rounded-2xl p-4 outline-none">
-              <option>Section A</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="text-sm font-semibold text-gray-400">
-              MONTH
-            </label>
-
-            <select className="w-full mt-2 border border-gray-200 rounded-2xl p-4 outline-none">
-              <option>October 2023</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="text-sm font-semibold text-gray-400">
-              STUDENT SEARCH
-            </label>
-
-            <input
-              type="text"
-              placeholder="Filter by student name..."
-              className="w-full mt-2 border border-gray-200 rounded-2xl p-4 outline-none"
-            />
-          </div>
-
-        </div>
-
-      </div>
-
-      {/* ANALYTICS CARDS */}
-      <div className="grid grid-cols-3 gap-6 mb-8">
-
-        {/* CARD 1 */}
-        <div className="bg-white rounded-[30px] p-7 shadow-sm">
-
-          <div className="flex justify-between items-center">
-
-            <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center text-2xl">
-              ⭐
+      {/* Filter Section */}
+      <div className="px-8 py-6 border-b border-slate-200/50 bg-white/80">
+        <div className="flex gap-4 items-end">
+          {/* Left Div - Class & Section (50%) */}
+          <div className="flex-1 grid grid-cols-2 gap-4">
+            {/* Class */}
+            <div className="space-y-2">
+              <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                Class
+              </label>
+              <select
+                value={selectedClass}
+                onChange={(e) => setSelectedClass(e.target.value)}
+                className="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-lg text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400 transition-all"
+              >
+                <option value="Grade 10">Grade 10</option>
+                <option value="Grade 11">Grade 11</option>
+                <option value="Grade 12">Grade 12</option>
+              </select>
             </div>
 
-            <span className="bg-green-100 text-green-600 text-sm px-4 py-1 rounded-full font-semibold">
-              +12%
-            </span>
-
+            {/* Section */}
+            <div className="space-y-2">
+              <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                Section
+              </label>
+              <select
+                value={selectedSection}
+                onChange={(e) => setSelectedSection(e.target.value)}
+                className="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-lg text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400 transition-all"
+              >
+                <option value="Section A [Elite]">Section A [Elite]</option>
+                <option value="Section B">Section B</option>
+                <option value="Section C">Section C</option>
+              </select>
+            </div>
           </div>
 
-          <p className="text-gray-500 mt-8 text-lg">
-            Total High Performers
-          </p>
-
-          <div className="flex items-end gap-3 mt-2">
-
-            <h2 className="text-6xl font-bold text-[#15133C]">
-              128
-            </h2>
-
-            <p className="text-gray-400 text-xl mb-2">
-              /450
-            </p>
-
-          </div>
-
-          <div className="w-full h-3 bg-gray-100 rounded-full mt-8 overflow-hidden">
-            <div className="h-full bg-green-500 rounded-full w-[68%]"></div>
-          </div>
-
-        </div>
-
-        {/* CARD 2 */}
-        <div className="bg-white rounded-[30px] p-7 shadow-sm">
-
-          <div className="flex justify-between items-center">
-
-            <div className="w-16 h-16 rounded-full bg-orange-100 flex items-center justify-center text-2xl">
-              ⚠️
+          {/* Right Div - Month & Search */}
+          <div className="flex-1 flex gap-4 items-end">
+            {/* Month */}
+            <div className="flex-1 space-y-2">
+              <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                Month
+              </label>
+              <select
+                value={selectedMonth}
+                onChange={(e) => setSelectedMonth(e.target.value)}
+                className="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-lg text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400 transition-all"
+              >
+                <option value="October 2023">October 2023</option>
+                <option value="November 2023">November 2023</option>
+                <option value="December 2023">December 2023</option>
+              </select>
             </div>
 
-            <span className="bg-orange-100 text-orange-500 text-sm px-4 py-1 rounded-full font-semibold">
-              -4%
-            </span>
-
+            {/* Student Search */}
+            <div className="flex-1 space-y-2">
+              <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                Student Search
+              </label>
+              <input
+                type="text"
+                placeholder="Filter by student name..."
+                value={searchStudent}
+                onChange={(e) => setSearchStudent(e.target.value)}
+                className="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400 transition-all"
+              />
+            </div>
           </div>
-
-          <p className="text-gray-500 mt-8 text-lg">
-            Needs Improvement
-          </p>
-
-          <div className="flex items-end gap-3 mt-2">
-
-            <h2 className="text-6xl font-bold text-[#15133C]">
-              42
-            </h2>
-
-            <p className="text-gray-400 text-xl mb-2">
-              Students
-            </p>
-
-          </div>
-
-          <div className="w-full h-3 bg-gray-100 rounded-full mt-8 overflow-hidden">
-            <div className="h-full bg-orange-400 rounded-full w-[35%]"></div>
-          </div>
-
         </div>
-
-        {/* CARD 3 */}
-        <div className="bg-gradient-to-br from-indigo-600 via-indigo-500 to-purple-600 rounded-[30px] p-8 shadow-xl text-white relative overflow-hidden">
-
-          <div className="absolute -right-10 -bottom-10 w-44 h-44 bg-white/10 rounded-full"></div>
-
-          <p className="text-xl opacity-90">
-            Overall Module Health
-          </p>
-
-          <h2 className="text-7xl font-bold mt-5">
-            94.2%
-          </h2>
-
-          <p className="mt-6 leading-8 text-white/90">
-            System-wide disciplinary adherence is currently above
-            the quarterly benchmark by 2.1%.
-          </p>
-
-          <button className="mt-8 bg-white/20 hover:bg-white/30 transition px-6 py-3 rounded-2xl font-semibold">
-            View Deep Insights
-          </button>
-
-        </div>
-
       </div>
 
-      {/* TABLE */}
-      <div className="bg-white rounded-[35px] overflow-hidden shadow-sm">
-
-        {/* TABLE HEADER */}
-        <div className="flex justify-between items-center p-8 border-b border-gray-100">
-
-          <h2 className="text-2xl font-semibold text-[#15133C]">
-            Student Performance Matrix
-          </h2>
-
-          <div className="flex gap-4 text-gray-400 text-xl">
-            <button>☰</button>
-            <button>⋮</button>
+      {/* Stats Cards */}
+      <div className="px-8 py-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          {/* Total High Performers */}
+          <div className="px-6 py-6 bg-white border border-slate-200 rounded-2xl">
+            <div className="flex items-start justify-between mb-4">
+              <div className="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center">
+                <Icon
+                  name="check_circle"
+                  className="text-emerald-600 text-2xl"
+                />
+              </div>
+              <div className="text-right">
+                <p className="text-xs font-bold text-emerald-600">+12%</p>
+              </div>
+            </div>
+            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
+              Total High Performers
+            </p>
+            <p className="text-3xl font-black text-slate-900 mb-1">128</p>
+            <p className="text-xs text-slate-500">(450)</p>
+            <div className="mt-3 h-1 bg-emerald-500 rounded-full w-12" />
           </div>
 
+          {/* Needs Improvement */}
+          <div className="px-6 py-6 bg-white border border-slate-200 rounded-2xl">
+            <div className="flex items-start justify-between mb-4">
+              <div className="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center">
+                <Icon name="warning" className="text-orange-600 text-2xl" />
+              </div>
+              <div className="text-right">
+                <p className="text-xs font-bold text-orange-600">-4%</p>
+              </div>
+            </div>
+            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
+              Needs Improvement
+            </p>
+            <p className="text-3xl font-black text-slate-900 mb-1">42</p>
+            <p className="text-xs text-slate-500">(students)</p>
+            <div className="mt-3 h-1 bg-orange-500 rounded-full w-8" />
+          </div>
+
+          {/* Overall Module Health */}
+          <div className="px-6 py-6 bg-gradient-to-br bg-primary text-white rounded-2xl">
+            <div className="flex items-start justify-between mb-4">
+              <h3 className="text-sm font-bold">Overall Module Health</h3>
+            </div>
+            <p className="text-4xl font-black mb-2">94.2%</p>
+            <p className="text-sm text-blue-100 mb-4">
+              System-wide disciplinary adherence is currently above the
+              quarterly benchmarks by 21%
+            </p>
+            <button className="text-sm font-semibold text-blue-200 hover:text-white transition-colors flex items-center gap-2">
+              View Deep Insights
+              <Icon name="arrow_forward" className="text-lg" />
+            </button>
+          </div>
         </div>
 
-        {/* TABLE */}
-        <div className="overflow-x-auto">
+        {/* Table */}
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-bold text-slate-900">
+              Student Performance Matrix
+            </h2>
+            <button className="p-2 text-slate-400 hover:bg-slate-100 rounded-lg transition-colors">
+              <Icon name="more_vert" className="text-lg" />
+            </button>
+          </div>
 
-          <table className="w-full">
-
-            <thead className="bg-[#fafbff]">
-
-              <tr className="text-left text-gray-400 text-sm uppercase tracking-wider">
-
-                <th className="p-6">Student Name</th>
-                <th className="p-6">Class</th>
-                <th className="p-6">Attendance</th>
-                <th className="p-6">Parameter Scores</th>
-                <th className="p-6">Overall Rating</th>
-                <th className="p-6">Remarks</th>
-                <th className="p-6">Actions</th>
-
-              </tr>
-
-            </thead>
-
-            <tbody>
-
-              {students.map((s, i) => (
-
-                <tr
-                  key={i}
-                  className="border-t border-gray-100 hover:bg-[#fafbff] transition"
-                >
-
-                  {/* STUDENT */}
-                  <td className="p-6">
-
-                    <div className="flex items-center gap-4">
-
-                      <div className="w-14 h-14 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-lg">
-                        {s.initials}
-                      </div>
-
-                      <div>
-                        <h3 className="font-bold text-[#15133C] text-lg">
-                          {s.name}
-                        </h3>
-
-                        <p className="text-gray-400 text-sm">
-                          ID: #{s.id}
-                        </p>
-                      </div>
-
-                    </div>
-
-                  </td>
-
-                  {/* CLASS */}
-                  <td className="p-6">
-                    <div>
-                      <p className="font-semibold">{s.class}</p>
-                      <p className="text-gray-400">{s.section}</p>
-                    </div>
-                  </td>
-
-                  {/* ATTENDANCE */}
-                  <td className="p-6">
-                    <span className="bg-blue-100 text-blue-600 px-4 py-2 rounded-full font-semibold">
-                      {s.attendance}
-                    </span>
-                  </td>
-
-                  {/* SCORES */}
-                  <td className="p-6">
-
-                    <div className="flex gap-2">
-
-                      {s.scores.map((score, idx) => (
-
-                        <div
-                          key={idx}
-                          className="w-10 h-10 rounded-full bg-green-100 text-green-700 flex items-center justify-center font-bold"
-                        >
-                          {score}
-                        </div>
-
-                      ))}
-
-                    </div>
-
-                  </td>
-
-                  {/* RATING */}
-                  <td className="p-6">
-
-                    <span
-                      className={`px-5 py-2 rounded-full text-sm font-semibold ${
-                        s.rating === "Exemplary"
-                          ? "bg-green-100 text-green-700"
-                          : s.rating === "Needs Focus"
-                          ? "bg-orange-100 text-orange-600"
-                          : "bg-gray-100 text-gray-600"
-                      }`}
-                    >
-                      {s.rating}
-                    </span>
-
-                  </td>
-
-                  {/* REMARKS */}
-                  <td className="p-6 text-gray-500 max-w-xs">
-                    {s.remarks}
-                  </td>
-
-                  {/* ACTION */}
-                  <td className="p-6">
-
-                    <button className="text-indigo-600 font-bold hover:underline">
-                      VIEW PROFILE
-                    </button>
-
-                  </td>
-
+          <div className="overflow-x-auto border border-slate-200 rounded-xl">
+            <table className="w-full">
+              <thead className="bg-slate-50 border-b border-slate-200">
+                <tr>
+                  <th className="text-left px-6 py-4 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                    Student Name
+                  </th>
+                  <th className="text-center px-6 py-4 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                    Parameter Scores
+                  </th>
+                  <th className="text-center px-6 py-4 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                    Overall Rating
+                  </th>
+                  <th className="text-left px-6 py-4 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                    Remarks
+                  </th>
+                  <th className="text-center px-6 py-4 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                    Actions
+                  </th>
                 </tr>
-
-              ))}
-
-            </tbody>
-
-          </table>
-
-        </div>
-
-        {/* PAGINATION */}
-        <div className="flex justify-between items-center p-8 border-t border-gray-100">
-
-          <p className="text-gray-400">
-            Showing 1 to 4 of 42 students
-          </p>
-
-          <div className="flex gap-3">
-
-            <button className="w-11 h-11 rounded-full border border-gray-200">
-              ←
-            </button>
-
-            <button className="w-11 h-11 rounded-full bg-indigo-600 text-white">
-              1
-            </button>
-
-            <button className="w-11 h-11 rounded-full border border-gray-200">
-              2
-            </button>
-
-            <button className="w-11 h-11 rounded-full border border-gray-200">
-              3
-            </button>
-
-            <button className="w-11 h-11 rounded-full border border-gray-200">
-              →
-            </button>
-
+              </thead>
+              <tbody>
+                {initialStudents.map((student) => (
+                  <tr
+                    key={student.id}
+                    className="border-b border-slate-100 hover:bg-slate-50/50 transition-colors"
+                  >
+                    <td className="px-6 py-4">
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={student.avatar}
+                          alt={student.name}
+                          className="w-8 h-8 rounded-full"
+                        />
+                        <div>
+                          <p className="text-sm font-semibold text-slate-900">
+                            {student.name}
+                          </p>
+                          <p className="text-xs text-slate-500">
+                            ID# {student.id}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="flex items-center justify-center gap-2">
+                        {student.scores.map((score, idx) => (
+                          <span
+                            key={idx}
+                            className="inline-flex items-center justify-center w-8 h-8 rounded-full text-xs font-bold bg-slate-100 text-slate-700"
+                          >
+                            {score}
+                          </span>
+                        ))}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 text-center">
+                      <span
+                        className={`inline-flex px-3 py-1 rounded-full text-xs font-semibold ${student.ratingColor}`}
+                      >
+                        {student.rating === "Exemplary" && "✓ "}
+                        {student.rating === "Needs Focus" && "⚠ "}
+                        {student.rating}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-sm text-slate-600">
+                      {student.remarks}
+                    </td>
+                    <td className="px-6 py-4 text-center">
+                      <button className="text-primary hover:text-blue-700 font-semibold text-xs uppercase tracking-wider transition-colors">
+                        View Profile
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
 
+          {/* Pagination */}
+          <div className="flex items-center justify-between text-xs text-slate-500">
+            <span>Showing 15 of 37 students</span>
+            <div className="flex items-center gap-2">
+              <button
+                disabled
+                className="p-2 text-slate-300 hover:bg-slate-100 rounded-lg disabled:opacity-50 transition-colors"
+              >
+                <Icon name="chevron_left" className="text-xl" />
+              </button>
+              <button
+                onClick={() => setCurrentPage(1)}
+                className={`w-8 h-8 rounded-lg text-xs font-semibold flex items-center justify-center transition-colors ${
+                  currentPage === 1
+                    ? "bg-primary text-white"
+                    : "text-slate-600 hover:bg-slate-100"
+                }`}
+              >
+                1
+              </button>
+              <button
+                onClick={() => setCurrentPage(2)}
+                className={`w-8 h-8 rounded-lg text-xs font-semibold flex items-center justify-center transition-colors ${
+                  currentPage === 2
+                    ? "bg-primary text-white"
+                    : "text-slate-600 hover:bg-slate-100"
+                }`}
+              >
+                2
+              </button>
+              <button
+                onClick={() => setCurrentPage(3)}
+                className={`w-8 h-8 rounded-lg text-xs font-semibold flex items-center justify-center transition-colors ${
+                  currentPage === 3
+                    ? "bg-primary text-white"
+                    : "text-slate-600 hover:bg-slate-100"
+                }`}
+              >
+                3
+              </button>
+              <button className="p-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
+                <Icon name="chevron_right" className="text-xl" />
+              </button>
+            </div>
+          </div>
         </div>
-
       </div>
-
     </div>
   );
 }
